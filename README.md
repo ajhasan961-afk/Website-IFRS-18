@@ -59,22 +59,45 @@ Two other useful commands:
 in the block that starts with `:root {`. No other file contains a colour, so editing
 that block changes the whole site.
 
-The site starts in dark green and white:
+The site's main colour is light cyan, `#66FFFF`. The other colours are shades of the
+same cyan:
 
-| Name | Used for | Starting colour |
-|------|----------|-----------------|
-| `--brand` | Main colour: top bar, headings, links, ticks, progress bar | `#14532d` (dark green) |
-| `--brand-dark` | Darker main colour: current page in the menu, links on hover | `#0b3a1f` |
-| `--on-brand` | Text on top of the main colour | `#ffffff` (white) |
+| Name | Used for | Current colour |
+|------|----------|----------------|
+| `--brand` | Main colour: top bar, numbered circles, text of the current page in the menu | `#66ffff` (light cyan) |
+| `--brand-dark` | Deeper shade: progress bar, tick boxes, drop-down border, edges of the top bar and circles | `#008b8b` (dark cyan) |
+| `--brand-text` | The main colour used as text: headings, links, big figures | `#005f5f` (deep teal) |
+| `--on-brand` | Text on top of the main colour, and the marker behind the current page in the menu | `#003333` (very dark teal) |
 | `--page-bg` | Page background | `#ffffff` (white) |
-| `--text` | Normal text | `#1a1a1a` |
-| `--muted-text` | Quieter text, such as "Source" lines and the footer | `#4a5550` |
-| `--border` | Thin lines around boxes | `#cfd8d3` |
-| `--card-bg` | Background of boxes and the footer | `#eef5f0` (pale green) |
-| `--focus-ring` | Outline shown when moving around with the keyboard | `#b45309` |
+| `--text` | Normal text | `#102020` (near black) |
+| `--muted-text` | Quieter text, such as "Source" lines and the footer | `#3f5555` (grey teal) |
+| `--border` | Thin lines around boxes | `#b8e0e0` (pale cyan grey) |
+| `--card-bg` | Background of boxes and the footer | `#e6fbfb` (very pale cyan) |
+| `--focus-ring` | Outline shown when moving around with the keyboard | `#b45309` (amber) |
 
-To try a navy theme, for example, change `--brand: #14532d;` to `--brand: #1e3a8a;`,
-save the file and look at the browser.
+**Why the headings are not `#66FFFF`.** Light cyan is too pale to read as text on a
+white page, and white text on it is just as hard to read (about 1.2 : 1, where 4.5 : 1
+is the usual minimum). So the cyan fills the top bar and highlights. Text uses darker
+teals of the same colour: every text colour above reads at 7 : 1 or better.
+
+**If you choose a new main colour**, set `--on-brand` and `--brand-text` to match it:
+
+- If the main colour is **light** (like this cyan), `--on-brand` must be **dark**.
+- If the main colour is **dark** (like a dark green or navy), `--on-brand` can be **white**.
+- `--brand-text` must always be dark enough to read on white.
+
+For example, to go back to the original dark green and white theme, use:
+
+```css
+  --brand: #14532d;
+  --brand-dark: #0b3a1f;
+  --brand-text: #14532d;
+  --on-brand: #ffffff;
+  --text: #1a1a1a;
+  --muted-text: #4a5550;
+  --border: #cfd8d3;
+  --card-bg: #eef5f0;
+```
 
 Tip: keep text easy to read. Dark text on a light background (or white text on a dark
 colour) works best on a phone in daylight.
